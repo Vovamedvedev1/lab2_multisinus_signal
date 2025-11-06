@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ResultWindow</class>
+ <widget class="QDialog" name="ResultWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1571</width>
+    <height>864</height>
+   </rect>
+  </property>
+  <property name="font">
+   <font>
+    <pointsize>17</pointsize>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: rgb(255, 255, 255);</string>
+  </property>
+  <widget class="QTableWidget" name="matrix_idetificator">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>50</y>
+     <width>1551</width>
+     <height>511</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QTableWidget {
+    gridline-color: gray;
+    border: 1px solid gray;
+    background-color: #FFFFFF;
+    alternate-background-color: #F7F7F7;
+}
+
+QTableWidget::item {
+    padding: 5px;
+    border: none;
+    border-right: 1px solid gray;
+    border-bottom: 1px solid gray;
+    color: black;
+}
+
+/* ДОБАВЛЕНО: Стиль для отключения оранжевого фона при наведении */
+QTableWidget::item:hover {
+    background-color: transparent; /* Или любой другой желаемый цвет */
+}
+
+QTableWidget::item:selected {
+    background-color: #E88327;
+    color: white;
+}
+
+QHeaderView::section {
+    background-color: #E88327;
+    color: white;
+    padding: 5px;
+    border: 1px solid gray;
+    font-weight: bold;
+    text-align: center;
+}
+
+QHeaderView::section:horizontal {
+    border-top: 1px solid gray;
+    border-right: 1px solid gray;
+}
+
+QHeaderView::section:vertical {
+    border-top: 1px solid gray;
+    border-right: 1px solid gray;
+}
+
+QTableCornerButton::section {
+    background-color: #E88327;
+    border: 1px solid gray;
+}</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="get_plot_signal_button">
+   <property name="geometry">
+    <rect>
+     <x>470</x>
+     <y>10</y>
+     <width>511</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>17</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(114, 255, 244);
+background-color: rgb(78, 155, 255);
+        color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;</string>
+   </property>
+   <property name="text">
+    <string>Матрица идентификатор</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="get_plot_signal_button_2">
+   <property name="geometry">
+    <rect>
+     <x>440</x>
+     <y>570</y>
+     <width>591</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>17</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(114, 255, 244);
+background-color: rgb(78, 155, 255);
+        color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;</string>
+   </property>
+   <property name="text">
+    <string>Результат свертки непрерывной дроби </string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_11">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>780</y>
+     <width>111</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>17</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(174, 10, 174);
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	</string>
+   </property>
+   <property name="text">
+    <string>Сигнал:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="result_signal_label">
+   <property name="geometry">
+    <rect>
+     <x>130</x>
+     <y>780</y>
+     <width>1431</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>15</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border: 2px solid rgb(174, 10, 174);
+        border-radius: 10px;
+color: black;
+        font-weight: bold;</string>
+   </property>
+   <property name="text">
+    <string extracomment="ll"/>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="garmonic_signal_button">
+   <property name="geometry">
+    <rect>
+     <x>970</x>
+     <y>820</y>
+     <width>591</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>17</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: red;
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	
+</string>
+   </property>
+   <property name="text">
+    <string>Графики гармоник сигнала</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="result_signal_button">
+   <property name="geometry">
+    <rect>
+     <x>370</x>
+     <y>820</y>
+     <width>591</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>17</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: red;
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	
+</string>
+   </property>
+   <property name="text">
+    <string>График итогового сигнала</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_12">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>620</y>
+     <width>161</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>17</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(174, 10, 174);
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	</string>
+   </property>
+   <property name="text">
+    <string>Числитель:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_13">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>660</y>
+     <width>181</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>17</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(174, 10, 174);
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	</string>
+   </property>
+   <property name="text">
+    <string>Знаменатель:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_14">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>700</y>
+     <width>301</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>17</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(174, 10, 174);
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	</string>
+   </property>
+   <property name="text">
+    <string>Корни действительные:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_15">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>740</y>
+     <width>291</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>17</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(174, 10, 174);
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	</string>
+   </property>
+   <property name="text">
+    <string>Корни мнимые:</string>
+   </property>
+  </widget>
+  <widget class="QTextEdit" name="num_label">
+   <property name="geometry">
+    <rect>
+     <x>180</x>
+     <y>620</y>
+     <width>1381</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border: 2px solid rgb(174, 10, 174);
+        border-radius: 10px;
+color: black;
+        font-weight: bold;</string>
+   </property>
+  </widget>
+  <widget class="QTextEdit" name="denum_label">
+   <property name="geometry">
+    <rect>
+     <x>200</x>
+     <y>660</y>
+     <width>1361</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border: 2px solid rgb(174, 10, 174);
+        border-radius: 10px;
+color: black;
+        font-weight: bold;</string>
+   </property>
+  </widget>
+  <widget class="QTextEdit" name="rk_label">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>700</y>
+     <width>1241</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border: 2px solid rgb(174, 10, 174);
+        border-radius: 10px;
+color: black;
+        font-weight: bold;</string>
+   </property>
+  </widget>
+  <widget class="QTextEdit" name="ck_label">
+   <property name="geometry">
+    <rect>
+     <x>310</x>
+     <y>740</y>
+     <width>1251</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border: 2px solid rgb(174, 10, 174);
+        border-radius: 10px;
+color: black;
+        font-weight: bold;</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

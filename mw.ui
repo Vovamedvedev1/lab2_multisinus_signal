@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MW_Dialog</class>
+ <widget class="QDialog" name="MW_Dialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1571</width>
+    <height>950</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: white;
+</string>
+  </property>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>510</x>
+     <y>10</y>
+     <width>611</width>
+     <height>37</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>13</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: red;
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	</string>
+   </property>
+   <property name="text">
+    <string>Мультисинусоидальный сигнал</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="signal_plot_label">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>110</y>
+     <width>1551</width>
+     <height>791</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">
+        border: 2px solid green;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;</string>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="get_plot_signal_button">
+   <property name="geometry">
+    <rect>
+     <x>1120</x>
+     <y>80</y>
+     <width>441</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>11</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(114, 255, 244);
+background-color: rgb(78, 155, 255);
+        color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;</string>
+   </property>
+   <property name="text">
+    <string>Построить график сигнала и полученные отсчеты</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_11">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>50</y>
+     <width>151</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>10</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: green;
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	</string>
+   </property>
+   <property name="text">
+    <string>Введите сигнал:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="input_signal">
+   <property name="geometry">
+    <rect>
+     <x>170</x>
+     <y>50</y>
+     <width>1391</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">color: rgb(0, 0, 0);</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="get_identification_signal_button">
+   <property name="geometry">
+    <rect>
+     <x>1140</x>
+     <y>910</y>
+     <width>421</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>11</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: red;
+        color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;</string>
+   </property>
+   <property name="text">
+    <string>Восстановить параметры сигнала по отсчетам</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_12">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>80</y>
+     <width>151</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>10</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: orange;
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	</string>
+   </property>
+   <property name="text">
+    <string>Введите t(max):</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="input_t_max">
+   <property name="geometry">
+    <rect>
+     <x>170</x>
+     <y>80</y>
+     <width>341</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">color: rgb(0, 0, 0);</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_13">
+   <property name="geometry">
+    <rect>
+     <x>520</x>
+     <y>80</y>
+     <width>241</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>10</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: orange;
+ color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 5px;
+        qproperty-alignment: AlignCenter;	</string>
+   </property>
+   <property name="text">
+    <string>Введите шаг дискретизации:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="input_delta_t">
+   <property name="geometry">
+    <rect>
+     <x>770</x>
+     <y>80</y>
+     <width>341</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">color: rgb(0, 0, 0);</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
