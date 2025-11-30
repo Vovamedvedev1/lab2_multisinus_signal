@@ -72,13 +72,31 @@ class MainWindowController(QDialog, Ui_MW_Dialog):
         self.get_identification_signal_button.clicked.connect(self.get_identification_signal)
 
     def get_plot_signal(self):
-        signal_str = self.input_signal.text()
-        function_signal = eval(f"lambda t: {self.input_signal.text().replace("sin", "np.sin")}")
-        self.t_max, self.delta_t = float(self.input_t_max.text()), float(self.input_delta_t.text())
+        try:
+            signal_str = self.input_signal.text()
+            function_signal = eval(f"lambda t: {self.input_signal.text().replace("sin", "np.sin")}")
+        except Exception as e:
+            QMessageBox.critical(None, "Ошибка", "Некорректно заданный сигнал!")
+            return
+        try:
+            self.t_max, self.delta_t = float(self.input_t_max.text()), float(self.input_delta_t.text())
+            if self.t_max <= 0 or self.delta_t <= 0:
+                raise ValueError("Некорректно заданные параметры дискретизации!")
+        except Exception as e:
+            QMessageBox.critical(None, "Ошибка", "Некорректно заданные параметры дискретизации!")
+            return
         self.x_signal = np.arange(0, self.t_max + self.delta_t, self.delta_t)
-        self.y_signal = function_signal(self.x_signal)
+        try:
+            self.y_signal = function_signal(self.x_signal)
+        except Exception as e:
+            QMessageBox.critical(None, "Ошибка", "Некорректно заданный сигнал!")
+            return
         x_plot = np.linspace(0, self.t_max, 100000)
-        y_plot = function_signal(x_plot)
+        try:
+            y_plot = function_signal(x_plot)
+        except Exception as e:
+            QMessageBox.critical(None, "Ошибка", "Некорректно заданный сигнал!")
+            return
         fig, ax = plt.subplots(figsize=(10, 8))
         ax.plot(x_plot, y_plot, color = 'blue')
         ax.scatter(self.x_signal, self.y_signal, color = 'red')
