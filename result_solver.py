@@ -117,9 +117,12 @@ class MainWindowController(QDialog, Ui_MW_Dialog):
         canvas.draw()
 
     def get_identification_signal(self):
-        count_garmonics, G, numerator, denominator, w, fi, nu, C, real_roots, complex_roots = get_matrix(self.x_signal, self.y_signal, self.delta_t)
-        dialog = ResultWindowController(self, count_garmonics, G, numerator, denominator, w, fi, nu, C, self.t_max, real_roots, complex_roots) 
-        result = dialog.exec()
+        try:
+            count_garmonics, G, numerator, denominator, w, fi, nu, C, real_roots, complex_roots = get_matrix(self.x_signal, self.y_signal, self.delta_t)
+            dialog = ResultWindowController(self, count_garmonics, G, numerator, denominator, w, fi, nu, C, self.t_max, real_roots, complex_roots) 
+            result = dialog.exec()
+        except Exception as e:
+            QMessageBox.critical(None, "Ошибка", "Не удалось получить модель сигнала!")
 
 
 class ResultWindowController(QDialog, Ui_ResultWindow):
